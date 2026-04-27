@@ -1,0 +1,46 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Debug Forge Scenario Rerun",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["tsx", "${workspaceFolder}/packages/evals/scripts/rerun-forge-scenarios.ts"],
+      "args": ["forge-test-new-agent-2025-10-01T21-13-25", "--game", "crazy8s", "--max", "1"],
+      "cwd": "${workspaceFolder}/packages/evals",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "env": {
+        "NODE_OPTIONS": "--enable-source-maps"
+      }
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Debug Forge Scenario Eval",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["tsx", "${workspaceFolder}/packages/evals/src/forge-scenario.eval.ts"],
+      "args": ["debug test", "crazy8s", "--trials", "1"],
+      "cwd": "${workspaceFolder}/packages/evals",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "env": {
+        "NODE_OPTIONS": "--enable-source-maps"
+      }
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Debug Current File",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["tsx", "${file}"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "env": {
+        "NODE_OPTIONS": "--enable-source-maps"
+      }
+    }
+  ]
+}

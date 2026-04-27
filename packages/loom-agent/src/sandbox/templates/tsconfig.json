@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "outDir": "./dist",
+    "declaration": true,
+    "jsx": "react-jsx",
+    "paths": {
+      "@fifth-door/loom": ["/home/user/workspace/loom/src/sdk/core/index.ts"],
+      "@fifth-door/loom/*": ["/home/user/workspace/loom/src/sdk/*"],
+      "@fifth-door/loom-client": ["/home/user/workspace/loom-client/src/index.ts"],
+      "@fifth-door/loom-events": ["/home/user/workspace/loom-events/src/index.ts"]
+    }
+  },
+  "include": ["./**/*.ts", "./**/*.tsx"],
+  "exclude": ["dist", "node_modules"]
+}

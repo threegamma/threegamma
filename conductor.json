@@ -1,0 +1,7 @@
+{
+  "scripts": {
+    "setup": "bash $CONDUCTOR_WORKSPACE_PATH/scripts/conductor-setup.sh",
+    "run": "bash $CONDUCTOR_WORKSPACE_PATH/scripts/conductor-run.sh",
+    "archive": "bash $CONDUCTOR_WORKSPACE_PATH/scripts/conductor-archive.sh"
+  }
+}

@@ -1,0 +1,28 @@
+/* --game-primary drives the unrevealed tile tint (bg-game-primary/10) — a calm blue
+   suits a matching game better than the brand green. */
+
+@theme inline {
+  --color-game-symbol-star: var(--game-symbol-star);
+  --color-game-symbol-target: var(--game-symbol-target);
+  --color-game-symbol-fire: var(--game-symbol-fire);
+  --color-game-symbol-gem: var(--game-symbol-gem);
+  --color-game-symbol-sun: var(--game-symbol-sun);
+  --color-game-symbol-lightning: var(--game-symbol-lightning);
+  --color-game-symbol-balloon: var(--game-symbol-balloon);
+  --color-game-symbol-leaf: var(--game-symbol-leaf);
+}
+
+:root {
+  --game-header: #1857fa;
+  --game-primary: #3b82f6;
+  --game-secondary: #eff6ff;
+
+  --game-symbol-star: #f59e0b;
+  --game-symbol-target: #ef4444;
+  --game-symbol-fire: #f97316;
+  --game-symbol-gem: #a855f7;
+  --game-symbol-sun: #eab308;
+  --game-symbol-lightning: #3b82f6;
+  --game-symbol-balloon: #ec4899;
+  --game-symbol-leaf: #22c55e;
+}

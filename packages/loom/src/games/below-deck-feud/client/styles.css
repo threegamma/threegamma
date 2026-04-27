@@ -1,0 +1,17 @@
+:root {
+  /* Nautical luxury palette - deep navy base with gold accents */
+  --game-primary: #1a365d; /* Deep navy */
+  --game-secondary: #2d4a6f; /* Ocean teal */
+  --game-text: #fffbeb; /* Light text for dark backgrounds */
+  --game-text-muted: #94a3b8; /* Muted light text */
+  --game-contrast: #fffbeb; /* Champagne white */
+  --game-disabled: #64748b; /* Slate */
+  --game-border: #d4af37; /* Gold border */
+  --game-success: #22c55e; /* Green */
+  --game-error: #ef4444; /* Red */
+  --game-warning: #f0c14b; /* Warm gold for revealed answers */
+  --game-background: #0f2744; /* Dark ocean background */
+  --game-accent: #1a1a2e; /* Dark text for light backgrounds (gold buttons, revealed tiles) */
+  /* Header bar matches the nautical theme */
+  --game-header: #0f2744;
+}

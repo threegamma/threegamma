@@ -1,0 +1,107 @@
+/* Warm bakery palette — every token is adjusted for the orange/terracotta/cream theme.
+   No standard defaults apply; even success/error/warning use muted warm-tinted versions.
+   --game-header is pink to match the game's original branding intent. */
+:root {
+  --game-header: #d946a8;
+  --game-text: #3d2914;
+  --game-text-muted: #8b7355;
+  --game-primary: #e07b39;
+  --game-secondary: #fef3e2;
+  --game-accent: #8b4513;
+  --game-success: #2d8a4e;
+  --game-success-active: #22703e;
+  --game-error: #c73e3a;
+  --game-error-active: #a83330;
+  --game-warning: #d4a017;
+  --game-warning-active: #b88912;
+  --game-interactive: #ffecd2;
+  --game-interactive-active: #e07b39;
+  --game-border: #d4a574;
+  --game-disabled: #d9d0c7;
+  --game-focus: #e07b39;
+  --game-highlight: #ffe4b5;
+}
+
+/* Rainbow cell values — each number has a fixed hue identity */
+.cell-value {
+  color: var(--game-text);
+}
+.cell-value[data-value="1"] {
+  color: #e11d48;
+}
+.cell-value[data-value="2"] {
+  color: #ea580c;
+}
+.cell-value[data-value="3"] {
+  color: #ca8a04;
+}
+.cell-value[data-value="4"] {
+  color: #a3a816;
+}
+.cell-value[data-value="5"] {
+  color: #65a30d;
+}
+.cell-value[data-value="6"] {
+  color: #16a34a;
+}
+.cell-value[data-value="7"] {
+  color: #0d9488;
+}
+.cell-value[data-value="8"] {
+  color: #0891b2;
+}
+.cell-value[data-value="9"] {
+  color: #2563eb;
+}
+.cell-value[data-value="10"] {
+  color: #7c3aed;
+}
+.cell-value[data-value="11"] {
+  color: #c026d3;
+}
+
+/* Grid styling */
+.bakers-grid-container {
+  padding: 4px;
+  background: var(--game-border);
+  border-radius: 8px;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.1),
+    0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.bakers-grid {
+  background: var(--game-border);
+  gap: 2px;
+  border-radius: 4px;
+}
+
+.bakers-cell {
+  aspect-ratio: 1;
+}
+
+.bakers-cell-empty {
+  background: var(--game-secondary);
+  opacity: 0.4;
+}
+
+/* Selection state styling using inset box-shadows */
+.bakers-cell-start {
+  background: color-mix(in srgb, var(--game-primary) 25%, var(--game-secondary));
+  box-shadow: inset 0 0 0 3px var(--game-primary);
+}
+
+.bakers-cell-valid {
+  background: color-mix(in srgb, var(--game-success) 25%, var(--game-secondary));
+  box-shadow: inset 0 0 0 2px var(--game-success);
+}
+
+.bakers-cell-invalid {
+  background: color-mix(in srgb, var(--game-warning) 25%, var(--game-secondary));
+  box-shadow: inset 0 0 0 2px var(--game-warning);
+}
+
+.bakers-cell-success {
+  background: color-mix(in srgb, var(--game-success) 30%, var(--game-secondary));
+  box-shadow: inset 0 0 0 2px var(--game-success);
+}

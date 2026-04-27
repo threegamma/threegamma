@@ -1,0 +1,96 @@
+{
+  "globalEnv": [
+    "LOOM_SOCKET_PATH",
+    "DENO_POOL_MIN_WORKERS",
+    "DENO_POOL_MAX_WORKERS",
+    "DENO_POOL_PREWARM_WORKERS",
+    "DENO_POOL_MEMORY_LIMIT_MB",
+    "WEB_PORT",
+    "VITE_API_PORT",
+    "JOBS_PORT",
+    "NODE_ENV",
+    "DATABASE_URL",
+    "OPENAI_API_KEY",
+    "OPENROUTER_API_KEY",
+    "GROQ_API_KEY",
+    "VOYAGE_API_KEY",
+    "BRAINTRUST_API_KEY",
+    "CORS_ORIGINS",
+    "REDIS_URL",
+    "INNGEST_DEV",
+    "INNGEST_EVENT_KEY",
+    "INNGEST_SIGNING_KEY",
+    "INNGEST_BASE_URL",
+    "DEPLOYMENT_SYNC_SECRET",
+    "JOBS_URL",
+    "GOOGLE_CLIENT_ID",
+    "GOOGLE_CLIENT_SECRET",
+    "GOOGLE_VERTEX_AI_WEB_CREDENTIALS",
+    "BETTER_AUTH_SECRET",
+    "BETTER_AUTH_URL",
+    "BETTER_AUTH_TRUSTED_ORIGINS",
+    "RESEND_API_KEY",
+    "FRONTEND_URL",
+    "DISABLE_BRAINTRUST",
+    "ANTHROPIC_API_KEY",
+    "LOG_LEVEL",
+    "AWS_REGION",
+    "AWS_ACCESS_KEY_ID",
+    "AWS_SECRET_ACCESS_KEY",
+    "AWS_S3_BUCKET",
+    "SENTRY_DSN",
+    "SLACK_WEBHOOK_GAME_SUBMISSIONS_URL",
+    "SLACK_WEBHOOK_STUDIO_FEEDBACK_URL",
+    "SLACK_WEBHOOK_ENGINEERING_ALERTS_URL",
+    "HEALTH_CHECK_HEARTBEAT_URL",
+    "E2B_API_KEY",
+    "E2B_TEMPLATE",
+    "POSTHOG_API_KEY",
+    "VITE_POSTHOG_API_KEY",
+    "USE_HTTPS",
+    "REDDIT_API_KEY",
+    "METABASE_URL",
+    "METABASE_EMBEDDING_SECRET_KEY",
+    "LOOM_AGENT"
+  ],
+  "tasks": {
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "dev:jobs": {
+      "cache": false,
+      "persistent": true
+    },
+    "dev:mobile": {
+      "cache": false,
+      "persistent": true
+    },
+    "//#check": {
+      "cache": true,
+      "inputs": ["**/src/**/*"],
+      "outputs": []
+    },
+    "typecheck": {
+      "cache": true,
+      "inputs": ["**/src/**/*"],
+      "outputs": []
+    },
+    "typewatch": {
+      "inputs": ["**/src/**/*"],
+      "cache": false,
+      "persistent": true
+    },
+    "test": {
+      "dependsOn": ["typecheck"],
+      "cache": true,
+      "inputs": ["**/src/**/*", "**/*.test.ts", "**/*.spec.ts"],
+      "outputs": []
+    },
+    "check-migrations": {
+      "cache": true,
+      "inputs": ["**/migrations/**/*"],
+      "outputs": []
+    }
+  }
+}

@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "@fifth-door/loom-renderer/mweb/animations.css";
+
+/* Game styles — imported for @theme inline processing so game-specific Tailwind
+   tokens (e.g. bg-game-node-foundation) are generated. Must come BEFORE
+   loom-client/styles so that loom-client's :root defaults (e.g. --game-background:
+   #ffffff) override any dark :root values set by individual game stylesheets. */
+@import "../../../loom/src/games/knowledge-keepers/client/styles.css";
+@import "../../../loom/src/games/building-the-nexus/client/styles.css";
+@import "../../../loom/src/games/punch-out/client/styles.css";
+@import "../../../loom/src/games/stonk-market/client/styles.css";
+
+/* loom-client comes last to establish correct :root defaults for any token a game
+   doesn't explicitly override. Per-game <style> injection in ReactGameHost then
+   applies the active game's theme on top. */
+@import "@fifth-door/loom-client/styles";
+
+/* Scan sibling packages for Tailwind classes */
+@source "../../../loom-renderer/src/**/*.{ts,tsx}";
+@source "../../../loom-client/src/**/*.{ts,tsx}";
+@source "../../../loom/src/games/**/client/**/*.{ts,tsx}";
+
+@theme {
+  --color-brand-primary: #074030;
+  --color-brand-secondary: #e3b77f;
+}

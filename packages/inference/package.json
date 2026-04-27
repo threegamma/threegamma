@@ -1,0 +1,23 @@
+{
+  "name": "@fifth-door/inference",
+  "module": "src/index.ts",
+  "type": "module",
+  "types": "src/index.ts",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -b --noEmit"
+  },
+  "dependencies": {
+    "@fifth-door/logger": "workspace:*",
+    "@anthropic-ai/sdk": "catalog:",
+    "braintrust": "catalog:"
+  },
+  "devDependencies": {
+    "@fifth-door/config": "workspace:*",
+    "@fifth-door/utils": "workspace:*"
+  }
+}

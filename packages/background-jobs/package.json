@@ -1,0 +1,51 @@
+{
+  "name": "@fifth-door/background-jobs",
+  "type": "module",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./functions": "./src/functions/index.ts"
+  },
+  "scripts": {
+    "dev": "PORT=${JOBS_PORT:-4445} tsx watch --clear-screen=false --ignore '/tmp/**' --ignore '/private/tmp/**' --import ./instrument.mjs src/server.ts",
+    "start": "tsx --import ./instrument.mjs src/server.ts",
+    "typecheck": "tsc -b --noEmit",
+    "typewatch": "tsc -b --noEmit --watch --preserveWatchOutput"
+  },
+  "dependencies": {
+    "@inngest/middleware-sentry": "0.1.3",
+    "@sentry/node": "catalog:",
+    "@sentry/profiling-node": "catalog:",
+    "@fifth-door/agent-tools": "workspace:*",
+    "@fifth-door/loom": "workspace:*",
+    "@fifth-door/loom-agent": "workspace:*",
+    "@fifth-door/loom-events": "workspace:*",
+    "@fifth-door/email": "workspace:*",
+    "@fifth-door/container": "workspace:*",
+    "@fifth-door/db": "workspace:*",
+    "@fifth-door/logger": "workspace:*",
+    "@fifth-door/inference": "workspace:*",
+    "@fifth-door/prompts": "workspace:*",
+    "@fifth-door/sandbox": "workspace:*",
+    "@fifth-door/schemas": "workspace:*",
+    "@fifth-door/simulation": "workspace:*",
+    "@hono/node-server": "catalog:",
+    "@types/js-yaml": "catalog:",
+    "diff": "catalog:",
+    "gpt-tokenizer": "3.4.0",
+    "hono": "catalog:",
+    "inngest": "catalog:",
+    "js-yaml": "catalog:",
+    "p-limit": "6.2.0",
+    "braintrust": "catalog:",
+    "zx": "catalog:"
+  },
+  "devDependencies": {
+    "@fifth-door/config": "workspace:*",
+    "@fifth-door/utils": "workspace:*",
+    "@types/diff": "8.0.0"
+  },
+  "private": true
+}

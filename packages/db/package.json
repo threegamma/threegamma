@@ -1,0 +1,42 @@
+{
+  "name": "@fifth-door/db",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./repositories": "./src/repositories/index.ts"
+  },
+  "scripts": {
+    "codegen": "kysely-codegen && bunx biome format --write src/types.ts",
+    "migrate:latest": "kysely migrate latest && bun run codegen",
+    "migrate:deploy": "kysely migrate latest",
+    "migrate:up": "kysely migrate up",
+    "migrate:down": "kysely migrate down",
+    "migrate:list": "kysely migrate list",
+    "migrate:make": "kysely migrate make",
+    "migrate:rollback": "kysely migrate down --to=0",
+    "migrate:reset": "tsx scripts/reset.ts && bun run codegen",
+    "seed": "kysely seed run",
+    "check-migrations": "tsx scripts/validate-migration-order.ts",
+    "typecheck": "tsc -b --noEmit",
+    "typewatch": "tsc -b --noEmit --watch --preserveWatchOutput | sed \"s|^src/|packages/$(basename $PWD)/src/|g\""
+  },
+  "dependencies": {
+    "@fifth-door/logger": "workspace:*",
+    "@fifth-door/schemas": "workspace:*",
+    "nanoid": "5.1.7"
+  },
+  "devDependencies": {
+    "@fifth-door/config": "workspace:*",
+    "@fifth-door/utils": "workspace:*",
+    "@types/pg": "8.20.0",
+    "@types/yargs": "catalog:",
+    "kysely": "catalog:",
+    "kysely-codegen": "0.18.5",
+    "kysely-ctl": "0.15.3",
+    "pg": "catalog:",
+    "why-is-node-running": "3.2.2",
+    "yargs": "catalog:"
+  }
+}

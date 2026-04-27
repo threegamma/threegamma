@@ -1,0 +1,11 @@
+{
+  "name": "@fifth-door/deno-worker",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Deno sidecar for sandboxed game execution",
+  "scripts": {
+    "dev": "PORT=${VITE_API_PORT:-4444} deno task --quiet dev",
+    "dev:jobs": "PORT=${JOBS_PORT:-4445} deno task --quiet dev",
+    "start": "deno task start"
+  }
+}

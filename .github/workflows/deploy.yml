@@ -1,0 +1,276 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+jobs:
+  migrate:
+    name: Run migrations
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Run migrations
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: bun run migrate:deploy
+
+  build-e2b-template:
+    name: Build E2B template
+    needs: migrate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build E2B production template
+        env:
+          E2B_API_KEY: ${{ secrets.E2B_API_KEY }}
+          NODE_ENV: production
+        run: bun run --filter @fifth-door/sandbox build-template
+
+      - name: Build E2B dev template
+        env:
+          E2B_API_KEY: ${{ secrets.E2B_API_KEY }}
+        run: bun run --filter @fifth-door/sandbox build-template
+
+  deploy-api:
+    name: Deploy API
+    needs: [migrate, build-e2b-template]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    outputs:
+      deploy_id: ${{ steps.trigger.outputs.deploy_id }}
+      deps_changed: ${{ steps.check-deps.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check for dependency changes
+        id: check-deps
+        run: |
+          if git diff --quiet "${{ github.event.before }}" "${{ github.sha }}" -- bun.lock 2>/dev/null; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Trigger API deploy
+        id: trigger
+        uses: ./.github/actions/render-deploy
+        with:
+          service-id: ${{ secrets.RENDER_SERVICE_ID_API }}
+          api-key: ${{ secrets.RENDER_API_KEY }}
+          clear-cache: ${{ steps.check-deps.outputs.changed }}
+
+      - name: Wait for API deploy
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+        run: |
+          trap 'exit 0' INT TERM
+          deploy_id="${{ steps.trigger.outputs.deploy_id }}"
+          elapsed=0
+
+          while true; do
+            status=$(curl -sf \
+              "https://api.render.com/v1/services/${{ secrets.RENDER_SERVICE_ID_API }}/deploys/$deploy_id" \
+              -H "Authorization: Bearer $RENDER_API_KEY" \
+              | jq -r '.status')
+
+            echo "API deploy status: $status (${elapsed}s elapsed)"
+
+            case $status in
+              live)
+                echo "API is live"
+                break
+                ;;
+              build_failed|update_failed|canceled|deactivated)
+                echo "::error::API deploy failed with status: $status"
+                exit 1
+                ;;
+            esac
+
+            sleep 15
+            elapsed=$((elapsed + 15))
+          done
+
+  deploy-jobs-and-web:
+    name: Deploy Jobs + Web
+    needs: deploy-api
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: https://play.beta.fifthdoor.com
+    outputs:
+      jobs_deploy_id: ${{ steps.trigger-jobs.outputs.deploy_id }}
+      web_deploy_id: ${{ steps.trigger-web.outputs.deploy_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/actions
+
+      - name: Trigger Jobs deploy
+        id: trigger-jobs
+        uses: ./.github/actions/render-deploy
+        with:
+          service-id: ${{ secrets.RENDER_SERVICE_ID_JOBS }}
+          api-key: ${{ secrets.RENDER_API_KEY }}
+          clear-cache: ${{ needs.deploy-api.outputs.deps_changed }}
+
+      - name: Trigger Web deploy
+        id: trigger-web
+        uses: ./.github/actions/render-deploy
+        with:
+          service-id: ${{ secrets.RENDER_SERVICE_ID_WEB }}
+          api-key: ${{ secrets.RENDER_API_KEY }}
+          clear-cache: ${{ needs.deploy-api.outputs.deps_changed }}
+
+      - name: Wait for Jobs and Web deploys
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+        run: |
+          trap 'exit 0' INT TERM
+          jobs_id="${{ steps.trigger-jobs.outputs.deploy_id }}"
+          web_id="${{ steps.trigger-web.outputs.deploy_id }}"
+          jobs_done=false
+          web_done=false
+          elapsed=0
+
+          while [[ "$jobs_done" != "true" || "$web_done" != "true" ]]; do
+            if [[ "$jobs_done" != "true" ]]; then
+              jobs_status=$(curl -sf \
+                "https://api.render.com/v1/services/${{ secrets.RENDER_SERVICE_ID_JOBS }}/deploys/$jobs_id" \
+                -H "Authorization: Bearer $RENDER_API_KEY" \
+                | jq -r '.status')
+
+              case $jobs_status in
+                live) jobs_done=true; echo "Jobs is live" ;;
+                build_failed|update_failed|canceled|deactivated)
+                  echo "::error::Jobs deploy failed with status: $jobs_status"
+                  exit 1
+                  ;;
+                *) echo "Jobs: $jobs_status (${elapsed}s elapsed)" ;;
+              esac
+            fi
+
+            if [[ "$web_done" != "true" ]]; then
+              web_status=$(curl -sf \
+                "https://api.render.com/v1/services/${{ secrets.RENDER_SERVICE_ID_WEB }}/deploys/$web_id" \
+                -H "Authorization: Bearer $RENDER_API_KEY" \
+                | jq -r '.status')
+
+              case $web_status in
+                live) web_done=true; echo "Web is live" ;;
+                build_failed|update_failed|canceled|deactivated)
+                  echo "::error::Web deploy failed with status: $web_status"
+                  exit 1
+                  ;;
+                *) echo "Web: $web_status (${elapsed}s elapsed)" ;;
+              esac
+            fi
+
+            if [[ "$jobs_done" != "true" || "$web_done" != "true" ]]; then
+              sleep 15
+              elapsed=$((elapsed + 15))
+            fi
+          done
+
+          echo "All services deployed successfully"
+
+      - name: Sync Inngest functions
+        run: |
+          echo "Syncing Inngest functions..."
+          curl -f -X PUT https://jobs.beta.fifthdoor.com/api/inngest \
+            --max-time 60 \
+            --retry 3 \
+            --retry-delay 5
+          echo "Inngest functions synced successfully"
+
+  notify-failure:
+    name: Notify on failure
+    needs: [migrate, build-e2b-template, deploy-api, deploy-jobs-and-web]
+    if: failure() && !cancelled()
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Build Slack message
+        id: message
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_SERVICE_ID_API: ${{ secrets.RENDER_SERVICE_ID_API }}
+          RENDER_SERVICE_ID_JOBS: ${{ secrets.RENDER_SERVICE_ID_JOBS }}
+          RENDER_SERVICE_ID_WEB: ${{ secrets.RENDER_SERVICE_ID_WEB }}
+          API_DEPLOY_ID: ${{ needs.deploy-api.outputs.deploy_id }}
+          JOBS_DEPLOY_ID: ${{ needs.deploy-jobs-and-web.outputs.jobs_deploy_id }}
+          WEB_DEPLOY_ID: ${{ needs.deploy-jobs-and-web.outputs.web_deploy_id }}
+          API_RESULT: ${{ needs.deploy-api.result }}
+          JOBS_WEB_RESULT: ${{ needs.deploy-jobs-and-web.result }}
+          GH_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          render_url() {
+            local service_id=$1 deploy_id=$2
+            local dash_url
+            dash_url=$(curl -sf "https://api.render.com/v1/services/$service_id" \
+              -H "Authorization: Bearer $RENDER_API_KEY" | jq -r '.dashboardUrl')
+            echo "${dash_url}/deploys/${deploy_id}"
+          }
+
+          links="<$GH_RUN_URL|GitHub Actions>"
+
+          if [[ "$API_RESULT" == "failure" && -n "$API_DEPLOY_ID" ]]; then
+            url=$(render_url "$RENDER_SERVICE_ID_API" "$API_DEPLOY_ID")
+            links="$links  |  <$url|API deploy>"
+          fi
+
+          if [[ "$JOBS_WEB_RESULT" == "failure" ]]; then
+            if [[ -n "$JOBS_DEPLOY_ID" ]]; then
+              url=$(render_url "$RENDER_SERVICE_ID_JOBS" "$JOBS_DEPLOY_ID")
+              links="$links  |  <$url|Jobs deploy>"
+            fi
+            if [[ -n "$WEB_DEPLOY_ID" ]]; then
+              url=$(render_url "$RENDER_SERVICE_ID_WEB" "$WEB_DEPLOY_ID")
+              links="$links  |  <$url|Web deploy>"
+            fi
+          fi
+
+          echo "text=:x: Deploy failed: $links" >> "$GITHUB_OUTPUT"
+
+      - name: Notify Slack
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_DEPLOY_WEBHOOK_URL }}
+          MESSAGE: ${{ steps.message.outputs.text }}
+        run: |
+          curl -sf -X POST "$SLACK_WEBHOOK" \
+            -H "Content-Type: application/json" \
+            -d "$(jq -n --arg text "$MESSAGE" '{text: $text}')"

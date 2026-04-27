@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "fifth-door-debug": {
+      "command": "bun",
+      "args": ["tsx", "packages/mcp-debug/src/index.ts"],
+      "env": {
+        "LOCAL_DATABASE_URL": "${DATABASE_URL}",
+        "PROD_READ_REPLICA_URL": "${PROD_READ_REPLICA_URL}",
+        "E2B_API_KEY": "${E2B_API_KEY}"
+      }
+    }
+  }
+}

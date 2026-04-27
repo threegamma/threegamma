@@ -1,0 +1,17 @@
+{
+  "name": "@fifth-door/loom-runtime",
+  "version": "0.0.1",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fifth-door/loom-events": "workspace:*"
+  },
+  "devDependencies": {
+    "@fifth-door/config": "workspace:*"
+  }
+}

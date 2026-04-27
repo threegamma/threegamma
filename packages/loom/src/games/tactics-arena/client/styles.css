@@ -1,0 +1,34 @@
+/* Tactical color system: ally/enemy/terrain are game concept colors that must be
+   visually distinct and unambiguous — ally blue vs enemy red is a readability requirement.
+   Semantic UI tokens are aligned with the concept palette where they intersect. */
+
+@theme inline {
+  --color-game-cell: var(--game-cell);
+  --color-game-cell-water: var(--game-cell-water);
+  --color-game-cell-blocked: var(--game-cell-blocked);
+  --color-game-ally: var(--game-ally);
+  --color-game-ally-light: var(--game-ally-light);
+  --color-game-enemy: var(--game-enemy);
+  --color-game-enemy-light: var(--game-enemy-light);
+  --color-game-grid-line: var(--game-grid-line);
+}
+
+:root {
+  --game-header: #db3553;
+
+  /* UI tokens aligned with concept palette */
+  --game-primary: oklch(0.63 0.24 25); /* crimson — dominant accent, matches enemy/danger */
+  --game-secondary: oklch(0.93 0 0); /* light gray — grid cell neutral surface */
+  --game-interactive: oklch(0.79 0.12 230); /* blue — ally-colored interactive elements */
+  --game-interactive-active: oklch(0.83 0.12 85); /* amber — active contrast against blue */
+
+  /* Game concept colors */
+  --game-cell: oklch(0.93 0 0);
+  --game-cell-water: oklch(0.79 0.12 230);
+  --game-cell-blocked: oklch(0.7 0 0);
+  --game-ally: oklch(0.62 0.2 260);
+  --game-ally-light: oklch(0.87 0.08 155);
+  --game-enemy: oklch(0.63 0.24 25);
+  --game-enemy-light: oklch(0.87 0.08 20);
+  --game-grid-line: oklch(0.55 0.01 265);
+}

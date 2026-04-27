@@ -1,0 +1,24 @@
+/* Amber/honey palette evokes the honeycomb aesthetic. Toast colors match so all
+   feedback stays in the amber visual language rather than the standard green/red. */
+
+@theme inline {
+  --color-game-surface: var(--game-surface);
+  --color-game-overlay: var(--game-overlay);
+}
+
+:root {
+  --game-header: #f59e00;
+  --game-primary: #f59e0b; /* amber-500 — honeycomb yellow */
+  --game-secondary: #e2e8f0; /* slate-200 — neutral board backdrop */
+  --game-accent: #b45309; /* amber-700 — pairs with primary */
+  --game-highlight: #fef3c7; /* amber-100 — subtle amber glow */
+  --game-surface: #ffffff; /* modal/overlay background */
+  --game-overlay: #0000004d; /* modal backdrop */
+
+  --toast-success-bg: #fef3c7;
+  --toast-success-text: #92400e;
+  --toast-success-border: #fcd34d;
+  --toast-error-bg: #92400e;
+  --toast-error-text: #fef3c7;
+  --toast-error-border: #b45309;
+}

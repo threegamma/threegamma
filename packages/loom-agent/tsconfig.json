@@ -1,0 +1,6 @@
+{
+  "extends": "@fifth-door/config/tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist"
+  }
+}

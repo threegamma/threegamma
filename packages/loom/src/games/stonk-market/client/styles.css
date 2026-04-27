@@ -1,0 +1,16 @@
+@theme inline {
+  --color-game-stonk-up: var(--game-stonk-up);
+  --color-game-stonk-down: var(--game-stonk-down);
+}
+
+:root {
+  --game-primary: #074030;
+  --game-header: #074030;
+  --game-secondary: #f0fdf4;
+  --game-accent: #31ad49;
+  --game-interactive: #31ad49;
+  --game-highlight: #dcfce7;
+  --game-warning: #d97706;
+  --game-stonk-up: #31ad49;
+  --game-stonk-down: #e11d48;
+}

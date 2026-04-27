@@ -1,0 +1,10 @@
+/* --game-primary is the orange prompt card color; --game-secondary is the white response card.
+   These are core to the game's visual identity, not arbitrary aesthetic choices. */
+:root {
+  --game-header: #f97316;
+  --game-primary: #f97316;
+  --game-secondary: #ffffff;
+  --game-accent: #475569;
+  --game-interactive: #fbbf24;
+  --game-border: #e5e7eb;
+}

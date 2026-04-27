@@ -1,0 +1,19 @@
+/* Poker table aesthetic with card suit colors */
+
+:root {
+  --game-header: #3d2a35;
+  --game-background: #2d1f2a;
+  --game-text: #e8e0e4;
+  --game-contrast: #1a1a1a;
+  --game-table: #1b6b4a;
+  --game-table-dark: #241a1f;
+  --game-suit-red: #dc2626;
+  --game-suit-black: #1a1a1a;
+}
+
+@theme inline {
+  --color-game-suit-red: var(--game-suit-red);
+  --color-game-suit-black: var(--game-suit-black);
+  --color-game-table: var(--game-table);
+  --color-game-table-dark: var(--game-table-dark);
+}

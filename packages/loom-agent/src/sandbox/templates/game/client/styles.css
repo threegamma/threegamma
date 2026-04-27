@@ -1,0 +1,27 @@
+/* ─── Game Styles ────────────────────────────────────────────────────────────
+   The full standard token set (bg-game-primary, text-game-error, etc.) is
+   always available with no setup. Only edit this file if you need to:
+
+   1. Add game-specific concept tokens (piece colors, board zones, suit colors):
+      @theme inline {
+        --color-game-x-color: var(--game-x-color);
+      }
+      :root {
+        --game-x-color: #dc2626;
+      }
+
+   2. Override individual semantic tokens for this game's visual identity:
+      :root {
+        --game-primary: #22c55e;
+        --game-interactive: #e5e7eb;
+      }
+
+   TEXT/BACKGROUND PAIRING:
+   - On bg-game-background (white): use text-game-text or text-game-text-muted
+   - On bg-game-primary (dark): use text-game-contrast (muted: text-game-contrast/70)
+   - Never use dark text on dark backgrounds — it becomes unreadable
+
+   IMPORTANT: --color-game-* entries belong ONLY in @theme inline, never in :root.
+   Never use @import — loom-client base styles are already bundled automatically.
+   Delete this comment block when you add real content.
+   ──────────────────────────────────────────────────────────────────────────── */

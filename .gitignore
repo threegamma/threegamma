@@ -1,0 +1,35 @@
+node_modules
+.turbo
+**/.env
+CLAUDE.local.md
+**/.DS_Store
+.envrc.secrets
+.envrc.local
+*.tsbuildinfo
+dist
+tmp
+.playwright-mcp
+packages/loom/search-indexes/
+docker-compose.local.yml
+litellm.config.yaml
+.conductor/
+.claude/worktrees
+
+# Generated wordlist for Deno worker (4MB, should not be committed)
+packages/deno-worker/src/data/wordlist.ts
+
+# Used by fifth door debug MCP server
+.loom-games/
+logs/
+
+# SSL certificates and keys (development)
+*.pem
+*.crt
+*.key
+*.p12
+*.pfx
+
+# Certificate directories
+packages/api/certs/
+.vite-plugin-mkcert/
+.envrc.tunnel

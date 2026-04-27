@@ -1,0 +1,20 @@
+/* Green primary/secondary/border/highlight follows the standard Othello/Reversi
+   physical game convention. All other tokens use standard defaults. */
+
+@theme inline {
+  --color-game-piece-black: var(--game-piece-black);
+  --color-game-piece-white: var(--game-piece-white);
+  --color-game-board-hover: var(--game-board-hover);
+}
+
+:root {
+  --game-header: #31ad49;
+  --game-primary: #15803d;
+  --game-secondary: #f0fdf4;
+  --game-border: #166534;
+  --game-highlight: #bbf7d0;
+
+  --game-piece-black: #1f2937;
+  --game-piece-white: #ffffff;
+  --game-board-hover: #16a34a;
+}

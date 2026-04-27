@@ -1,0 +1,40 @@
+{
+  "name": "loom-game",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint server/ client/ *.ts",
+    "build": "tsx scripts/build.ts"
+  },
+  "dependencies": {
+    "@dnd-kit/dom": "^0.3.2",
+    "@dnd-kit/react": "^0.3.2",
+    "@iconify/react": "^6.0.2",
+    "@iconify-icons/mdi": "^1.2.0",
+    "@iconify-icons/game-icons": "^1.2.0",
+    "@use-gesture/react": "^10.3.1",
+    "@radix-ui/react-slot": "^1.1.2",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "tailwindcss": "^4.1.11",
+    "@tailwindcss/cli": "^4.1.11",
+    "class-variance-authority": "^0.7.1",
+    "framer-motion": "^12.34.0",
+    "canvas-confetti": "^1.9.4",
+    "@types/canvas-confetti": "^1.9.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.4.0",
+    "lucide-react": "^0.532.0",
+    "zustand": "^5.0.0",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.28.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.35.0"
+  }
+}

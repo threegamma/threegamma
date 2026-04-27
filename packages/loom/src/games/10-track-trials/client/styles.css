@@ -1,0 +1,21 @@
+@theme inline {
+  --color-game-track-high: var(--game-track-high);
+  --color-game-track-mid: var(--game-track-mid);
+  --color-game-track-low: var(--game-track-low);
+}
+
+:root {
+  /* Warm music industry aesthetic - rich ambers and golds */
+  --game-primary: #1c1917;
+  --game-header: #f59e00;
+  --game-secondary: #faf5ef;
+  --game-accent: #f59e00;
+  --game-interactive: #f59e00;
+  --game-highlight: #fef3c7;
+  --game-warning: #a16207;
+
+  /* Score tier colors */
+  --game-track-high: #f59e00;
+  --game-track-mid: #a16207;
+  --game-track-low: #78716c;
+}

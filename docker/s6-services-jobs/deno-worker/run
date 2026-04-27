@@ -1,0 +1,8 @@
+#!/command/with-contenv bash
+cd /app/packages/deno-worker
+
+if [ "$NODE_ENV" = "development" ]; then
+  exec deno task dev
+else
+  exec deno task start
+fi

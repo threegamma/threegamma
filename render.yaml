@@ -1,0 +1,189 @@
+# Deployment source of truth for Conduit services
+#
+# Deploys are orchestrated by GitHub Actions (.github/workflows/deploy.yml).
+previews:
+  generation: manual
+services:
+  - type: web
+    name: api
+    runtime: docker
+    repo: https://github.com/fifthdoor/conduit
+    plan: pro
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    domains:
+      - api.beta.fifthdoor.com
+    autoDeployTrigger: "off"
+    buildFilter:
+      paths:
+        - packages/api/**
+        - packages/db/**
+        - packages/schemas/**
+        - packages/utils/**
+        - packages/inference/**
+        - packages/logger/**
+        - packages/container/**
+        - packages/background-jobs/**
+        - packages/config/**
+        - packages/parser/**
+        - packages/prompts/**
+        - packages/sandbox/**
+        - packages/simulation/**
+        - packages/loom/**
+        - packages/agent-tools/**
+        - packages/knowledge-base/**
+        - packages/loom-agent/**
+        - packages/loom-client/**
+        - packages/loom-runtime/**
+        - packages/loom-events/**
+        - packages/constants/**
+        - bun.lock
+      ignoredPaths:
+        - packages/web/**
+        - packages/background-jobs/**
+        - packages/evals/**
+        - "**/test/**"
+        - "**/*.test.ts"
+    envVars:
+      - key: BETTER_AUTH_TRUSTED_ORIGINS
+        sync: false
+      - key: BETTER_AUTH_URL
+        sync: false
+      - key: BETTER_AUTH_SECRET
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: JOBS_URL
+        value: https://jobs.beta.fifthdoor.com
+      - fromGroup: conduit-prod
+  - type: web
+    name: jobs
+    runtime: docker
+    repo: https://github.com/fifthdoor/conduit
+    plan: pro plus
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    maxShutdownDelaySeconds: 300
+    healthCheckPath: /health
+    domains:
+      - jobs.beta.fifthdoor.com
+    autoDeployTrigger: "off"
+    buildFilter:
+      paths:
+        - packages/background-jobs/**
+        - packages/db/**
+        - packages/schemas/**
+        - packages/utils/**
+        - packages/inference/**
+        - packages/logger/**
+        - packages/prompts/**
+        - packages/engine/**
+        - packages/simulation/**
+        - packages/parser/**
+        - packages/linter/**
+        - packages/validation/**
+        - packages/container/**
+        - packages/agent-tools/**
+        - packages/knowledge-base/**
+        - packages/config/**
+        - packages/loom/**
+        - packages/loom-agent/**
+        - packages/loom-client/**
+        - packages/loom-runtime/**
+        - packages/loom-events/**
+        - packages/sandbox/**
+        - packages/deno-worker/**
+        - docker/s6-services-jobs/**
+        - Dockerfile
+        - bun.lock
+      ignoredPaths:
+        - packages/api/**
+        - packages/web/**
+        - packages/evals/**
+        - "**/test/**"
+        - "**/*.test.ts"
+    envVars:
+      # Render auto-translates these envVars into Docker --build-arg values,
+      # selecting the jobs s6 service tree and exposed port from the shared
+      # Dockerfile. They are also available at runtime (harmless).
+      - key: S6_SERVICE_DIR
+        value: docker/s6-services-jobs
+      - key: SERVICE_PORT
+        value: "10000"
+      - key: S6_SERVICES_GRACETIME
+        value: "280000"
+      - key: S6_KILL_GRACETIME
+        value: "10000"
+      - key: DENO_SIDECAR
+        value: "true"
+      - key: INTERNAL_API_URL
+        value: https://api.beta.fifthdoor.com
+      - fromGroup: conduit-prod
+  - type: web
+    name: web
+    runtime: static
+    repo: https://github.com/fifthdoor/conduit
+    rootDir: packages/web
+    buildCommand: bun install --frozen-lockfile && bun run build
+    staticPublishPath: dist
+    domains:
+      - play.beta.fifthdoor.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    autoDeployTrigger: "off"
+    buildFilter:
+      paths:
+        - packages/web/**
+        - packages/loom-renderer/**
+        - packages/schemas/**
+        - packages/api/**
+        - packages/config/**
+        - packages/parser/**
+        - packages/loom/**
+        - packages/loom-client/**
+        - packages/loom-events/**
+        - packages/constants/**
+        - bun.lock
+      ignoredPaths:
+        - packages/api/**
+        - packages/background-jobs/**
+        - packages/db/**
+        - packages/evals/**
+        - "**/test/**"
+        - "**/*.test.tsx"
+        - "**/*.test.ts"
+    envVars:
+      - key: VITE_FRONTEND_URL
+        sync: false
+      - key: SKIP_INSTALL_DEPS
+        sync: false
+      - key: VITE_API_URL
+        sync: false
+      - key: VITE_POSTHOG_API_KEY
+        sync: false
+  - type: keyvalue
+    name: redis
+    plan: starter
+    region: oregon
+    maxmemoryPolicy: allkeys-lru
+    ipAllowList: []
+
+databases:
+  # PostgreSQL Database
+  - name: postgres
+    databaseName: conduit_8r1f
+    user: conduit
+    plan: pro-8gb
+    region: oregon
+    postgresMajorVersion: "17"
+    ipAllowList:
+      - source: 0.0.0.0/0
+        description: everywhere
+    readReplicas:
+      - name: postgres-replica
+    diskSizeGB: 15

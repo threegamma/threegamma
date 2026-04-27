@@ -1,0 +1,13 @@
+/* Green signals correct letters; gray interactive tokens map to keyboard key states
+   (untried/absent) — these colors carry semantic meaning in the Wordle genre.
+   --game-header is blue to distinguish the header bar from the in-game green. */
+:root {
+  --game-header: #1857fa;
+  --game-primary: #22c55e; /* correct-position green */
+  --game-secondary: #f3f4f6; /* neutral board surround */
+  --game-success: #22c55e; /* correct letter = same green as board */
+  --game-interactive: #e5e7eb; /* keyboard key: letter untried */
+  --game-interactive-active: #d1d5db; /* keyboard key: pressed */
+  --game-disabled: #6b7280; /* keyboard key: letter absent (darker than default) */
+  --game-highlight: #e5e7eb; /* empty/pending tile */
+}

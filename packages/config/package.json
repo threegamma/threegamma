@@ -1,0 +1,9 @@
+{
+  "name": "@fifth-door/config",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Shared TypeScript configuration for Fifth Door packages",
+  "files": [
+    "tsconfig.json"
+  ]
+}

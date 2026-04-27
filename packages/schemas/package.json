@@ -1,0 +1,19 @@
+{
+  "name": "@fifth-door/schemas",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./conversations": "./src/conversations.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -b --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@fifth-door/config": "workspace:*",
+    "@fifth-door/utils": "workspace:*"
+  },
+  "peerDependencies": {}
+}

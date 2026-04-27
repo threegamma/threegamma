@@ -1,0 +1,8 @@
+#!/command/with-contenv bash
+cd /app/packages/background-jobs
+
+if [ "$NODE_ENV" = "development" ]; then
+  exec bun run dev
+else
+  exec bun run start
+fi

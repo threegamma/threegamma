@@ -1,0 +1,25 @@
+@theme inline {
+  --color-game-node-foundation: var(--game-node-foundation);
+  --color-game-node-operational: var(--game-node-operational);
+  --color-game-node-corruptive: var(--game-node-corruptive);
+  --color-game-node-silt: var(--game-node-silt);
+}
+
+:root {
+  /* Post-apocalyptic dome colony theme */
+  --game-primary: #1a1a2e;
+  --game-header: #0f0f1a;
+  --game-secondary: #16213e;
+  --game-interactive: #4ade80;
+  --game-background: #0a0a14;
+  --game-text: #f59e0b;
+  --game-text-muted: #fbbf24;
+  --game-success: #4ade80;
+  --game-error: #f88080;
+
+  /* Node category colors */
+  --game-node-foundation: #3b82f6;
+  --game-node-operational: #d97706;
+  --game-node-corruptive: #ef4444;
+  --game-node-silt: #65a30d;
+}

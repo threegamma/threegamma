@@ -1,0 +1,4 @@
+[mcp_servers.fifth-door-debug]
+command = "sh"
+args = ["-c", "LOCAL_DATABASE_URL=\"$DATABASE_URL\" exec bun tsx packages/mcp-debug/src/index.ts"]
+env_vars = ["DATABASE_URL", "PROD_READ_REPLICA_URL", "E2B_API_KEY"]

@@ -1,0 +1,24 @@
+{
+  "name": "@fifth-door/sandbox",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -b --noEmit",
+    "build-template": "tsx src/build-template.ts"
+  },
+  "dependencies": {
+    "@fifth-door/db": "workspace:*",
+    "@fifth-door/logger": "workspace:*",
+    "@fifth-door/utils": "workspace:*",
+    "e2b": "catalog:"
+  },
+  "devDependencies": {
+    "@fifth-door/config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}

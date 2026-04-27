@@ -1,0 +1,43 @@
+@theme inline {
+  --color-game-text: var(--game-text);
+  --color-game-text-muted: var(--game-text-muted);
+  --color-game-contrast: var(--game-contrast);
+  --color-game-primary: var(--game-primary);
+  --color-game-secondary: var(--game-secondary);
+  --color-game-accent: var(--game-accent);
+  --color-game-success: var(--game-success);
+  --color-game-error: var(--game-error);
+  --color-game-warning: var(--game-warning);
+  --color-game-interactive: var(--game-interactive);
+  --color-game-interactive-active: var(--game-interactive-active);
+  --color-game-border: var(--game-border);
+  --color-game-disabled: var(--game-disabled);
+  --color-game-focus: var(--game-focus);
+  --color-game-highlight: var(--game-highlight);
+}
+
+.boxing-glove-cursor {
+  cursor:
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><text y="24" font-size="24">🥊</text></svg>')
+    16 16,
+    pointer;
+}
+
+:root {
+  --game-header: #b91c1c;
+  --game-text: #1f1f1f;
+  --game-text-muted: #6b6b6b;
+  --game-contrast: #ffffff;
+  --game-primary: #b91c1c;
+  --game-secondary: #fef2f2;
+  --game-accent: #7f1d1d;
+  --game-success: #16a34a;
+  --game-error: #f88080;
+  --game-warning: #f59e0b;
+  --game-interactive: #fee2e2;
+  --game-interactive-active: #b91c1c;
+  --game-border: #fca5a5;
+  --game-disabled: #e5e5e5;
+  --game-focus: #b91c1c;
+  --game-highlight: #fecaca;
+}

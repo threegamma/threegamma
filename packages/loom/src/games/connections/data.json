@@ -1,0 +1,76 @@
+{
+  "puzzle": [
+    {
+      "groups": [
+        {
+          "category": "FISH",
+          "words": ["BASS", "TROUT", "SALMON", "PERCH"],
+          "difficulty": 0
+        },
+        {
+          "category": "FIRE _____",
+          "words": ["TRUCK", "ESCAPE", "DRILL", "WORKS"],
+          "difficulty": 1
+        },
+        {
+          "category": "THINGS WITH KEYS",
+          "words": ["PIANO", "MAP", "KEYBOARD", "FLORIDA"],
+          "difficulty": 2
+        },
+        {
+          "category": "SOUNDS LIKE A NUMBER",
+          "words": ["WON", "ATE", "FOR", "TOO"],
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "category": "BREAKFAST FOODS",
+          "words": ["WAFFLE", "PANCAKE", "OMELETTE", "CREPE"],
+          "difficulty": 0
+        },
+        {
+          "category": "_____ BOARD",
+          "words": ["SKATE", "CHALK", "SURF", "CARD"],
+          "difficulty": 1
+        },
+        {
+          "category": "WORDS MEANING STEAL",
+          "words": ["SWIPE", "LIFT", "PINCH", "NICK"],
+          "difficulty": 2
+        },
+        {
+          "category": "HIDDEN PLANETS",
+          "words": ["MARSH", "REVENUE", "EARTHY", "JUPITER"],
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "category": "TYPES OF DANCE",
+          "words": ["SALSA", "SWING", "TANGO", "WALTZ"],
+          "difficulty": 0
+        },
+        {
+          "category": "SHARP THINGS",
+          "words": ["NEEDLE", "WIT", "CHEDDAR", "TONGUE"],
+          "difficulty": 1
+        },
+        {
+          "category": "_____ LIGHT",
+          "words": ["FLASH", "SPOT", "HIGH", "MOON"],
+          "difficulty": 2
+        },
+        {
+          "category": "ASSOCIATED WITH MERCURY",
+          "words": ["THERMOMETER", "PLANET", "FREDDIE", "ELEMENT"],
+          "difficulty": 3
+        }
+      ]
+    }
+  ]
+}

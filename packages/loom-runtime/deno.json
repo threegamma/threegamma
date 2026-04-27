@@ -1,0 +1,5 @@
+{
+  "name": "@fifth-door/loom-runtime",
+  "version": "0.0.1",
+  "exports": "./src/index.ts"
+}

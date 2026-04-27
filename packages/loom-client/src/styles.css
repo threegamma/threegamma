@@ -1,0 +1,119 @@
+@theme inline {
+  /* Radius scale derived from --radius in :root */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Text */
+  --color-game-text: var(--game-text);
+  --color-game-text-muted: var(--game-text-muted);
+  --color-game-text-on-primary: var(--game-text-on-primary);
+  --color-game-contrast: var(--game-contrast);
+
+  /* Identity */
+  --color-game-primary: var(--game-primary);
+  --color-game-button: var(--game-button);
+  --color-game-secondary: var(--game-secondary);
+  --color-game-accent: var(--game-accent);
+
+  /* Feedback */
+  --color-game-success: var(--game-success);
+  --color-game-success-active: var(--game-success-active);
+  --color-game-error: var(--game-error);
+  --color-game-error-active: var(--game-error-active);
+  --color-game-warning: var(--game-warning);
+  --color-game-warning-active: var(--game-warning-active);
+
+  /* Interactive */
+  --color-game-interactive: var(--game-interactive);
+  --color-game-interactive-active: var(--game-interactive-active);
+  --color-game-border: var(--game-border);
+
+  /* States */
+  --color-game-disabled: var(--game-disabled);
+  --color-game-focus: var(--game-focus);
+  --color-game-highlight: var(--game-highlight);
+
+  /* Surfaces */
+  --color-game-background: var(--game-background);
+}
+
+/*
+ * Fifth Door Game Palette
+ * Use these hex values for --game-primary, --game-header, and game concept tokens.
+ * They are designed to work together and match the Fifth Door visual identity.
+ *
+ * forest   #074030     teal     #0d9488
+ * blue     #1857fa     sky      #0284c7
+ * orange   #ec5027     lime     #65a30d
+ * amber    #f59e00     rose     #e11d48
+ * violet   #5211dc     indigo   #4338ca
+ * green    #31ad49     gray     #666666
+ * crimson  #db3553     pink     #d946a8
+ */
+
+:root {
+  --radius: 0.625rem;
+
+  /* Text */
+  --game-text: #171717;
+  --game-text-muted: #737373;
+  --game-text-on-primary: #fafafa;
+  --game-contrast: #fafafa;
+
+  /* Identity — defaults to Fifth Door palette; override for each game's visual identity.
+   * --game-header controls the header bar color. Set it explicitly when the board's
+   * --game-primary would make a poor header (e.g. white, near-black, or light backgrounds).
+   * Both should be hex values from the palette above. */
+  --game-primary: #074030;
+  --game-header: var(--game-primary);
+  --game-button: var(--game-header);
+  --game-secondary: #d4cab9;
+  --game-accent: #78959c;
+
+  /* Feedback */
+  --game-success: #16a34a;
+  --game-success-active: #15803d;
+  --game-error: #dc2626;
+  --game-error-active: #b91c1c;
+  --game-warning: #f59e0b;
+  --game-warning-active: #d97706;
+
+  /* Interactive */
+  --game-interactive: #f59e0b;
+  --game-interactive-active: #d97706;
+  --game-border: #d4d4d4;
+
+  /* States */
+  --game-disabled: #a3a3a3;
+  --game-focus: #3b82f6;
+  --game-highlight: color-mix(in oklch, var(--game-interactive) 15%, var(--game-background));
+
+  /* Surfaces */
+  --game-background: #ffffff;
+
+  /* Toast — derived from semantic tokens via color-mix() */
+  --toast-success-bg: color-mix(in oklch, var(--game-success) 15%, white);
+  --toast-success-text: color-mix(in oklch, var(--game-success) 80%, black);
+  --toast-success-border: color-mix(in oklch, var(--game-success) 40%, white);
+  --toast-error-bg: color-mix(in oklch, var(--game-error) 15%, white);
+  --toast-error-text: color-mix(in oklch, var(--game-error) 80%, black);
+  --toast-error-border: color-mix(in oklch, var(--game-error) 40%, white);
+  --toast-warning-bg: color-mix(in oklch, var(--game-warning) 15%, white);
+  --toast-warning-text: color-mix(in oklch, var(--game-warning) 80%, black);
+  --toast-warning-border: color-mix(in oklch, var(--game-warning) 40%, white);
+  --toast-info-bg: color-mix(in oklch, var(--game-text-muted) 10%, white);
+  --toast-info-text: color-mix(in oklch, var(--game-text-muted) 80%, black);
+  --toast-info-border: var(--game-border);
+}
+
+@layer base {
+  * {
+    @apply border-game-border outline-game-focus/50;
+  }
+
+  body {
+    color: var(--game-text);
+  }
+}

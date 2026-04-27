@@ -1,0 +1,32 @@
+services:
+  redis:
+    image: redis/redis-stack-server:latest
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    environment:
+      - REDIS_ARGS=--appendonly yes
+
+  postgres:
+    image: postgres:17-alpine
+    ports:
+      - "65432:5432"
+    environment:
+      POSTGRES_DB: conduit
+      POSTGRES_USER: conduit
+      POSTGRES_PASSWORD: conduit
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  inngest:
+    image: inngest/inngest
+    command: 'inngest dev -u http://host.docker.internal:${JOBS_PORT:-4445}/api/inngest'
+    ports:
+      - '${INNGEST_PORT:-8288}:8288'
+    environment:
+      - INNGEST_DEV=1
+
+volumes:
+  redis_data:
+  postgres_data:

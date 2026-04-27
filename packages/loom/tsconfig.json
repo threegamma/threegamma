@@ -1,0 +1,21 @@
+{
+  "extends": "@fifth-door/config/tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "declaration": true,
+    "declarationMap": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "paths": {
+      "@fifth-door/loom": ["./src/index.ts"],
+      "@fifth-door/loom/games": ["./src/games/index.ts"],
+      "@fifth-door/loom/sdk": ["./src/sdk/index.ts"],
+      "@fifth-door/loom/simulation": ["./src/simulation/index.ts"],
+      "@fifth-door/loom/services": ["./src/runtime/services/index.ts"],
+      "@fifth-door/loom/runtime/utils": ["./src/runtime/utils/index.ts"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

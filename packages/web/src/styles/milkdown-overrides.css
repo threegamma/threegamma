@@ -1,0 +1,129 @@
+@reference "../index.css";
+
+/* Milkdown Crepe overrides to match design */
+
+/* Remove background and padding from editor */
+.milkdown {
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  font-family:
+    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+    "Noto Color Emoji" !important;
+}
+
+/* Remove background from ProseMirror editor */
+.ProseMirror {
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  outline: none !important;
+  font-family: inherit !important;
+}
+
+/* Remove frame background */
+.crepe-frame {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Remove any container backgrounds */
+.milkdown-container {
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Fix font family for all prosemirror content */
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3,
+.ProseMirror h4,
+.ProseMirror h5,
+.ProseMirror h6,
+.ProseMirror p,
+.ProseMirror ul,
+.ProseMirror ol,
+.ProseMirror li,
+.ProseMirror strong,
+.ProseMirror em {
+  @apply !font-sans;
+  color: inherit !important;
+}
+
+/* Improved header styling */
+.ProseMirror h1 {
+  @apply !text-4xl !font-bold !text-foreground !mb-4 !mt-0;
+  border-bottom: 2px solid hsl(var(--border)) !important;
+  padding-bottom: 0.25rem !important;
+}
+
+.ProseMirror h2 {
+  @apply !text-2xl !font-semibold !text-foreground !mb-3 !mt-4;
+  border-bottom: 1px solid hsl(var(--border)) !important;
+  padding-bottom: 0.125rem !important;
+}
+
+.ProseMirror h3 {
+  @apply !text-xl !font-semibold !text-foreground !mb-2 !mt-3;
+}
+
+.ProseMirror h4 {
+  @apply !text-lg !font-medium !text-foreground !mb-2 !mt-3;
+}
+
+.ProseMirror h5 {
+  @apply !text-base !font-medium !text-foreground !mb-1 !mt-2;
+}
+
+.ProseMirror h6 {
+  @apply !text-sm !font-medium !text-muted-foreground !mb-1 !mt-2;
+}
+
+/* Force white text for user messages */
+.bg-primary .ProseMirror h1,
+.bg-primary .ProseMirror h2,
+.bg-primary .ProseMirror h3,
+.bg-primary .ProseMirror h4,
+.bg-primary .ProseMirror h5,
+.bg-primary .ProseMirror h6,
+.bg-primary .ProseMirror p,
+.bg-primary .ProseMirror ul,
+.bg-primary .ProseMirror ol,
+.bg-primary .ProseMirror li,
+.bg-primary .ProseMirror strong,
+.bg-primary .ProseMirror em {
+  color: white !important;
+}
+
+/* Text color for app assistant messages */
+.assistant-prose .ProseMirror,
+.assistant-prose .ProseMirror h1,
+.assistant-prose .ProseMirror h2,
+.assistant-prose .ProseMirror h3,
+.assistant-prose .ProseMirror h4,
+.assistant-prose .ProseMirror h5,
+.assistant-prose .ProseMirror h6,
+.assistant-prose .ProseMirror p,
+.assistant-prose .ProseMirror ul,
+.assistant-prose .ProseMirror ol,
+.assistant-prose .ProseMirror li,
+.assistant-prose .ProseMirror strong,
+.assistant-prose .ProseMirror em,
+.assistant-prose .ProseMirror code,
+.assistant-prose .ProseMirror a {
+  color: var(--foreground) !important;
+  border-color: var(--border) !important;
+}
+
+.assistant-prose .ProseMirror a {
+  text-decoration: underline !important;
+}
+
+.assistant-prose .ProseMirror code {
+  background: var(--muted) !important;
+}

@@ -1,0 +1,61 @@
+name: Render Deploy
+description: Trigger a Render deploy with optional cache clearing
+
+inputs:
+  service-id:
+    description: Render service ID
+    required: true
+  api-key:
+    description: Render API key
+    required: true
+  clear-cache:
+    description: Whether to clear build cache before deploying
+    default: 'false'
+
+outputs:
+  deploy_id:
+    description: The ID of the triggered deploy
+    value: ${{ steps.trigger.outputs.deploy_id }}
+
+runs:
+  using: composite
+  steps:
+    - id: trigger
+      shell: bash
+      env:
+        SERVICE_ID: ${{ inputs.service-id }}
+        API_KEY: ${{ inputs.api-key }}
+        CLEAR_CACHE: ${{ inputs.clear-cache }}
+      run: |
+        if [[ "$CLEAR_CACHE" == "true" ]]; then
+          body='{"clearCache": "clear"}'
+          echo "Clearing build cache (dependencies changed)"
+        else
+          body='{}'
+        fi
+
+        response=$(curl -s -w "\n%{http_code}" \
+          -X POST "https://api.render.com/v1/services/$SERVICE_ID/deploys" \
+          -H "Authorization: Bearer $API_KEY" \
+          -H "Accept: application/json" \
+          -H "Content-Type: application/json" \
+          -d "$body")
+        http_code=$(echo "$response" | tail -n1)
+        body_resp=$(echo "$response" | sed '$d')
+        deploy_id=$(echo "$body_resp" | jq -r '.id // empty')
+
+        if [[ -z "$deploy_id" && "$http_code" == "202" ]]; then
+          echo "Got 202 Accepted (deploy queued), polling for latest deploy..."
+          sleep 5
+          deploy_id=$(curl -sf \
+            "https://api.render.com/v1/services/$SERVICE_ID/deploys?limit=1" \
+            -H "Authorization: Bearer $API_KEY" \
+            | jq -r '.[0].deploy.id // empty')
+        fi
+
+        if [[ -z "$deploy_id" ]]; then
+          echo "::error::Render API returned HTTP $http_code: $body_resp"
+          exit 1
+        fi
+        echo "deploy_id=$deploy_id" >> "$GITHUB_OUTPUT"
+        echo "Triggered deploy: $deploy_id"

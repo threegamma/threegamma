@@ -1,0 +1,16 @@
+/* Amber primary (lighthouse beam), sky-blue secondary (ocean), violet interactive
+   (mirror tiles) — each color maps directly to a game concept, not a UI preference.
+   Success is amber rather than green because reaching the target = light arriving.
+   --game-header is blue to distinguish the header bar from the amber beam color. */
+:root {
+  --game-header: #1857fa;
+  --game-primary: #fbbf24; /* amber-400 — lighthouse beam */
+  --game-secondary: #e0f2fe; /* sky-100 — ocean surface */
+  --game-accent: #38bdf8; /* sky-400 — atmosphere */
+  --game-success: #fcd34d; /* amber-300 — light reached target (not green) */
+  --game-success-active: #f59e0b; /* amber-500 */
+  --game-interactive: #6d28d9; /* violet-700 — mirror tiles */
+  --game-interactive-active: #a78bfa; /* violet-400 — mirror active state */
+  --game-border: #a78bfa; /* violet-400 — mirror cell borders */
+  --game-disabled: #64748b; /* slate-500 — rocks/impassable terrain */
+}

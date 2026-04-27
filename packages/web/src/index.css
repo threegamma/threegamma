@@ -1,0 +1,400 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@source "../../canvas-renderer/src/**/*.{ts,tsx}";
+@source "../../loom-renderer/src/**/*.{ts,tsx}";
+@source "../../loom-client/src/**/*.{ts,tsx}";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Bricolage Grotesque", ui-serif, Georgia, serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Bungee", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --spacing-container: 1.5rem;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-accent-dark-grey: var(--brand-accent-dark-grey);
+  --color-brand-accent-slate-grey: var(--brand-accent-slate-grey);
+  --color-brand-accent-beige: var(--brand-accent-beige);
+  --color-brand-accent-rosewood: var(--brand-accent-rosewood);
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Game tokens - defaults before game CSS loads */
+  --game-primary: oklch(0.332 0.0627 168.62); /* #074030 */
+  --game-header: var(--game-primary);
+  --game-button: var(--game-header);
+  --game-text-on-primary: white;
+  /* Brand Colors */
+  --brand-primary: oklch(0.332 0.0627 168.62); /* #074030 */
+  --brand-secondary: oklch(1 0 0); /* #E3B77F */
+  --brand-accent-dark-grey: oklch(0.276 0 0); /* #3A3A3A */
+  --brand-accent-slate-grey: oklch(0.615 0.035 221); /* #78959C */
+  --brand-accent-beige: oklch(0.825 0.026 72); /* #D4CAB9 */
+  --brand-accent-rosewood: oklch(0.475 0.042 18); /* #82605D */
+
+  /* Theme colors referencing brand colors */
+  --background: oklch(1 0 0);
+  --foreground: var(--brand-primary);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--brand-primary);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--brand-primary);
+  --primary: var(--brand-primary);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: var(--brand-primary);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: var(--brand-primary);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: var(--brand-primary);
+  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: var(--brand-primary);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
+  /* Brand Colors - Hex values for table color picker */
+  --brand-primary-hex: #074030;
+  --brand-secondary-hex: #e3b77f;
+  --brand-accent-dark-grey-hex: #3a3a3a;
+  --brand-accent-slate-grey-hex: #78959c;
+  --brand-accent-beige-hex: #d4cab9;
+  --brand-accent-rosewood-hex: #82605d;
+  --brand-white-hex: #ffffff;
+  --table-celadon-green-hex: #a8dcab;
+  --table-off-white-hex: #f2f0ef;
+}
+
+.dark {
+  /* Dark mode not yet fully implemented */
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+  /* Brand Colors - Dark Mode (slightly lightened for better contrast) */
+  --brand-primary: oklch(0.304 0.058 357.5);
+  --brand-secondary: oklch(0.784 0.082 64.5);
+  --brand-accent-dark-grey: oklch(0.376 0 0);
+  --brand-accent-slate-grey: oklch(0.615 0.035 221);
+  --brand-accent-beige: oklch(0.725 0.026 72);
+  --brand-accent-rosewood: oklch(0.575 0.042 18);
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+  }
+
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  #root {
+    @apply min-h-screen flex flex-col;
+  }
+
+  @media (max-width: 767px) {
+    html,
+    body,
+    #root {
+      min-height: 100vh; /* Fallback for older browsers */
+      min-height: 100dvh; /* Dynamic viewport height - adjusts as browser UI appears/disappears */
+    }
+  }
+
+  body {
+    @apply overflow-x-hidden bg-white text-foreground;
+    font-family: var(--font-body);
+    /* Prevent pull-to-refresh on mobile */
+    overscroll-behavior: none;
+    user-select: text;
+    -webkit-user-select: text;
+    /* Prevent tap highlight on mobile */
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  .gameplay-nonselectable,
+  .gameplay-nonselectable * {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+  }
+
+  /* Safe area-aware bottom padding - combines base padding with iOS home indicator inset */
+  /* Use these instead of pb-* for sticky bottom containers on mobile */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .pb-safe-4 {
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+  .pb-safe-6 {
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+  .pb-safe-8 {
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@layer components {
+  /* Safe area padding for bottom navigation (iOS home indicator) */
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* Enhanced sidebar animations */
+  [data-slot="sidebar-gap"] {
+    transition: width 150ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+
+  [data-slot="sidebar-container"] {
+    transition:
+      left 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      right 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      width 150ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+
+  /* Bottom sheet animations */
+  @keyframes slide-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-down {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(100%);
+    }
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .animate-slide-down {
+    animation: slide-down 0.25s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+  }
+
+  /* TumblingDice animations */
+  @keyframes dice-fall {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(calc(100vh + 100px));
+      opacity: 0;
+    }
+  }
+
+  @keyframes dice-spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(var(--rotation, 720deg));
+    }
+  }
+
+  .animate-dice-fall {
+    animation: dice-fall ease-in forwards;
+  }
+
+  .animate-dice-spin {
+    animation: dice-spin linear forwards;
+  }
+
+  /* 5s cycle: ~2s of nudges then ~3s idle. 40% = 2s of active animation. */
+  @keyframes swipe-hint-left {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    5% {
+      transform: translateX(0);
+      opacity: 0.6;
+    }
+    15% {
+      transform: translateX(-12px);
+      opacity: 0.6;
+    }
+    25% {
+      transform: translateX(0);
+      opacity: 0.6;
+    }
+    35% {
+      transform: translateX(-12px);
+      opacity: 0.6;
+    }
+    40% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes swipe-hint-right {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    5% {
+      transform: translateX(0);
+      opacity: 0.6;
+    }
+    15% {
+      transform: translateX(12px);
+      opacity: 0.6;
+    }
+    25% {
+      transform: translateX(0);
+      opacity: 0.6;
+    }
+    35% {
+      transform: translateX(12px);
+      opacity: 0.6;
+    }
+    40% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+  }
+
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  /* Hide scrollbar utility */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}

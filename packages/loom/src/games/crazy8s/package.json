@@ -1,0 +1,9 @@
+{
+  "name": "crazy8s",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "dependencies": {
+    "@fifth-door/loom-client": "workspace:*"
+  }
+}

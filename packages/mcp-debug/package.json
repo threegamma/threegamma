@@ -1,0 +1,24 @@
+{
+  "name": "@fifth-door/mcp-debug",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "MCP server for debugging Loom sessions in production",
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@fifth-door/db": "workspace:*",
+    "@fifth-door/loom": "workspace:*",
+    "@fifth-door/utils": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.28.0",
+    "kysely": "catalog:",
+    "pg": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@fifth-door/config": "workspace:*",
+    "tsx": "catalog:"
+  }
+}

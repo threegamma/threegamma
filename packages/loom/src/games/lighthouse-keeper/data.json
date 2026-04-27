@@ -1,0 +1,99 @@
+{
+  "puzzle": [
+    {
+      "level": 1,
+      "name": "First Light",
+      "lighthouse": { "row": 2, "col": 0, "direction": "E" },
+      "ship": { "row": 0, "col": 2 },
+      "rocks": [],
+      "fixedMirrors": [],
+      "par": 1
+    },
+    {
+      "level": 2,
+      "name": "Two Turns",
+      "lighthouse": { "row": 4, "col": 0, "direction": "N" },
+      "ship": { "row": 0, "col": 4 },
+      "rocks": [],
+      "fixedMirrors": [],
+      "par": 2
+    },
+    {
+      "level": 3,
+      "name": "The Backslash",
+      "lighthouse": { "row": 0, "col": 0, "direction": "E" },
+      "ship": { "row": 4, "col": 4 },
+      "rocks": [],
+      "fixedMirrors": [],
+      "par": 2
+    },
+    {
+      "level": 4,
+      "name": "Roadblock",
+      "lighthouse": { "row": 0, "col": 0, "direction": "E" },
+      "ship": { "row": 3, "col": 2 },
+      "rocks": [{ "row": 0, "col": 3 }],
+      "fixedMirrors": [],
+      "par": 2
+    },
+    {
+      "level": 5,
+      "name": "Around the Rock",
+      "lighthouse": { "row": 2, "col": 0, "direction": "E" },
+      "ship": { "row": 2, "col": 4 },
+      "rocks": [{ "row": 2, "col": 2 }],
+      "fixedMirrors": [],
+      "par": 4
+    },
+    {
+      "level": 6,
+      "name": "Guide Rail",
+      "lighthouse": { "row": 4, "col": 0, "direction": "N" },
+      "ship": { "row": 4, "col": 4 },
+      "rocks": [],
+      "fixedMirrors": [{ "row": 0, "col": 0, "orientation": "/" }],
+      "par": 2
+    },
+    {
+      "level": 7,
+      "name": "Canyon",
+      "lighthouse": { "row": 0, "col": 0, "direction": "S" },
+      "ship": { "row": 0, "col": 4 },
+      "rocks": [{ "row": 2, "col": 0 }, { "row": 2, "col": 2 }, { "row": 2, "col": 4 }],
+      "fixedMirrors": [],
+      "par": 3
+    },
+    {
+      "level": 8,
+      "name": "Guided Detour",
+      "lighthouse": { "row": 0, "col": 2, "direction": "S" },
+      "ship": { "row": 4, "col": 0 },
+      "rocks": [{ "row": 3, "col": 2 }],
+      "fixedMirrors": [{ "row": 1, "col": 2, "orientation": "\\" }],
+      "par": 3
+    },
+    {
+      "level": 9,
+      "name": "Rock Garden",
+      "lighthouse": { "row": 0, "col": 0, "direction": "E" },
+      "ship": { "row": 4, "col": 4 },
+      "rocks": [
+        { "row": 0, "col": 3 },
+        { "row": 2, "col": 1 },
+        { "row": 2, "col": 3 },
+        { "row": 4, "col": 1 }
+      ],
+      "fixedMirrors": [],
+      "par": 4
+    },
+    {
+      "level": 10,
+      "name": "Final Voyage",
+      "lighthouse": { "row": 0, "col": 0, "direction": "S" },
+      "ship": { "row": 4, "col": 4 },
+      "rocks": [{ "row": 2, "col": 0 }, { "row": 1, "col": 2 }, { "row": 3, "col": 4 }],
+      "fixedMirrors": [],
+      "par": 6
+    }
+  ]
+}

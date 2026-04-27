@@ -1,0 +1,12 @@
+/* Violet identity — the puzzle/connections genre has a strong purple visual language.
+   Interactive and focus also use violet so the whole UI stays in the same family. */
+:root {
+  --game-header: #5211dc;
+  --game-primary: #7c3aed; /* violet-700 — core identity */
+  --game-secondary: #efebf5; /* violet-tinted light surface */
+  --game-accent: #8b5cf6; /* violet-500 */
+  --game-interactive: #7c3aed; /* violet buttons, consistent with identity */
+  --game-interactive-active: #6d28d9; /* violet-800 — pressed */
+  --game-focus: #7c3aed; /* focus ring matches identity */
+  --game-highlight: #ddd6fe; /* violet-200 — subtle highlight */
+}

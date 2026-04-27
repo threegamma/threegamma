@@ -1,0 +1,30 @@
+{
+  "name": "@fifth-door/simulation",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fifth-door/db": "workspace:*",
+    "@fifth-door/logger": "workspace:*",
+    "@fifth-door/inference": "workspace:*",
+    "@fifth-door/loom": "workspace:*",
+    "@fifth-door/loom-events": "workspace:*",
+    "@fifth-door/prompts": "workspace:*",
+    "@fifth-door/schemas": "workspace:*",
+    "@fifth-door/utils": "workspace:*",
+    "@sentry/node": "catalog:",
+    "braintrust": "catalog:",
+    "ioredis": "catalog:",
+    "lodash-es": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@fifth-door/config": "workspace:*",
+    "@types/lodash-es": "catalog:"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "@fifth-door/storybook",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev -p 6006 --no-open",
+    "build": "storybook build"
+  },
+  "dependencies": {
+    "@fifth-door/loom-client": "workspace:*",
+    "@fifth-door/loom-renderer": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "tailwindcss": "catalog:"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "^10.3.5",
+    "@storybook/addon-docs": "^10.3.5",
+    "@storybook/addon-a11y": "^10.3.5",
+    "@chromatic-com/storybook": "^5.1.2",
+    "@tailwindcss/vite": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react-swc": "catalog:",
+    "storybook": "^10.3.5",
+    "vite": "catalog:",
+    "typescript": "catalog:"
+  }
+}

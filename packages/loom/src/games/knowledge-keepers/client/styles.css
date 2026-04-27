@@ -1,0 +1,27 @@
+@theme inline {
+  --color-game-monster-hp: var(--game-monster-hp);
+  --color-game-player-hp: var(--game-player-hp);
+  --color-game-critical: var(--game-critical);
+  --color-game-combo: var(--game-combo);
+}
+
+:root {
+  /* Dark fantasy theme */
+  --game-primary: #1e1b4b;
+  --game-secondary: #312e81;
+  --game-background: #0f0e1a;
+  --game-text: #e2e8f0;
+  --game-text-muted: #a8b8cc;
+  --game-contrast: #f8fafc;
+  --game-accent: #c4b5fd;
+  --game-success: #22c55e;
+  --game-error: #ff8c8c;
+  --game-warning: #f59e0b;
+  --game-header: #4c1d95;
+
+  /* Game-specific */
+  --game-monster-hp: #dc2626;
+  --game-player-hp: #22c55e;
+  --game-critical: #facc15;
+  --game-combo: #fb923c;
+}
